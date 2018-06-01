@@ -216,7 +216,39 @@ rm -f RUNNING_PID
 访问kafka-manager
 网络访问  http://localhost:9000
 
+配置CLUSTER
+点击【Cluster】--> 【Add Cluster】
+填写 [Cluster Name] ---> kafka-cluster1
+     [Cluster Zookeeper Hosts]  ---> server-1:2181,server-2:2181,server-3:2181
+其他默认，点击【Save】
 ```
+#5. kafka 主题
+```
+创建主题
+kafka-topics.sh --create --zookeeper server-1:2181,server-2:2181,server-3:2181 --replication-factor 2 --partitions 3 --topic log-format
 
+修改段大小及索引跨度配置
+kafka-topics.sh --zookeeper server-1:2181,server-2:2181,server-3:2181 --alter --topic log-format --config segment.bytes=1024 --config index.interval.bytes=100
+
+连接zookeeper
+zkCli.sh -server server-1:2181
+zookeeper客户端查看分区及副本元数据
+get /brokers/topics/log-format
+{"version":1,"partitions":{"2":[3,1],"1":[2,3],"0":[1,2]}}
+查看分区状态信息
+get /brokers/topics/log-format/partitions/2/state
+{"controller_epoch":1,"leader":3,"version":1,"leader_epoch":0,"isr":[3,1]}
+
+controller_epoch: 集群的控制器选举次数，初始值为0
+leader：表示该分区Leader选举次数，初始值为0
+isr: 表示同步副本的代理编号列表
+
+查看主题分区及副本分布信息
+kafka-topics.sh --describe --zookeeper server-1:2181,server-2:2181,server-3:2181 --topic log-format
+Topic:log-format        PartitionCount:3        ReplicationFactor:2     Configs:index.interval.bytes=100,segment.bytes=1024
+        Topic: log-format       Partition: 0    Leader: 1       Replicas: 1,2   Isr: 1,2
+        Topic: log-format       Partition: 1    Leader: 2       Replicas: 2,3   Isr: 2,3
+        Topic: log-format       Partition: 2    Leader: 3       Replicas: 3,1   Isr: 3,1
+```
 
 
