@@ -86,7 +86,13 @@ export PATH=$PATH:$ZOOKEEPER_HOME/bin
 source /etc/profile
 
 启动zookeeper
-./zkServer.sh start
+zkServer.sh start
+
+检查端口
+# ss -tln
+0      50                                  :::2181                                                         :::*  
+
+接着启动，server-2 server-3 zookeeper
 
 查看3台zookeeper状态
 ./zkServer.sh status
