@@ -95,7 +95,7 @@ zkServer.sh start
 接着启动，server-2 server-3 zookeeper
 
 查看3台zookeeper状态
-./zkServer.sh status
+zkServer.sh status
 
 ```
 
