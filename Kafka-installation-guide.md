@@ -201,6 +201,9 @@ http.port=9000  #默认端口为9000
 cd /usr/local/software/kafka-manager/kafka-manager-1.3.3.17
 nohup bin/kafka-manager -Dconfig.file=conf/application.conf  &
 
+检查端口
+netstat -an|grep 9000
+
 关闭kafka manager
 jps
 17412 ProdServerStart
