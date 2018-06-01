@@ -1,6 +1,6 @@
 #1.Linux 安装JDK
 ```
-wget http://download.oracle.com/otn-pub/java/jdk/8u171-b11/512cd62ec5174c3487ac17c61aaa89e8/jdk-8u171-linux-x64.tar.gz
+wget http://download.oracle.com/otn-pub/java/jdk/8u171-b11/512cd62ec5174c3487ac17c61aaa89e8/jdk-8u171-linux-x64.tar.gz?AuthParam=1527866073_12b870d631af8170b37415e3666073b7
 
 mkdir -p /usr/local/software/Java
 tar -zxvf jdk-8u171-linux-x64.tar.gz -C /usr/local/software/Java
