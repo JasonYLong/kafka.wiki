@@ -112,6 +112,7 @@ export PATH=$PATH:$KAFKA_HOME/bin
 
 source /etc/profile
 
+## 单机环境配置
 broker.id 要与zookeeper中的myid保持一致
 vi /usr/local/software/kafka/kafka_2.11-1.1.0/config/server.properties
 broker.id=1
@@ -167,6 +168,12 @@ log.dirs=/opt/data/kafka-logs/broker-1
 port=9092
 zookeeper.connect=server-1:2181,server-2:2181,server-3:2181
 host.name=192.168.2.200
+
+3台机器，分别启动
+cd $KAFKA_HOME/bin
+kafka-server-start.sh -daemon ../config/server.properties
+
+netstat -an|grep 9092
 
 ```
 
