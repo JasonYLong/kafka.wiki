@@ -295,7 +295,7 @@ output{
 ## Flume采集日志配置
 
 创建一个主题
-kafka-topics.sh --create --zookeeper cnwbzp1236.cn.dst.ibm.com:2181,cnwbzp0075.cn.dst.ibm.com:2181,cnwbzp0013.cn.dst.ibm.com:2181 --replication-factor 2 --partitions 3 --topic account-access-log
+kafka-topics.sh --create --zookeeper server-1:2181,server-2:2181,server-3:2181 --replication-factor 2 --partitions 3 --topic account-access-log
 
 
 ## Flume安装配置
